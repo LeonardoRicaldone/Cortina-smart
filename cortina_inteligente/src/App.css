@@ -1,0 +1,521 @@
+/* === ESTILOS GLOBALES === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #581c87, #0f172a);
+  color: white;
+}
+
+/* === HEADER === */
+.header {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-container {
+  width: 100%;
+  padding: 1rem;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(to right, #a855f7, #ec4899);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+.settings-btn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.settings-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.main-container {
+  width: 100%;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* === TARJETA DE ESTADO === */
+.status-card {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.connection-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.connection-info span {
+  font-weight: 500;
+}
+
+.status-indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.status-indicator.connected {
+  background-color: #4ade80;
+}
+
+.status-indicator.disconnected {
+  background-color: #f87171;
+}
+
+.status-text {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.status-text.connected { color: #4ade80; }
+.status-text.error { color: #f87171; }
+.status-text.moving-up { color: #4ade80; }
+.status-text.moving-down { color: #06b6d4; }
+.status-text.busy { color: #fbbf24; }
+.status-text.default { color: #9ca3af; }
+
+.current-action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #d1d5db;
+}
+
+.action-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #a855f7;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* === BOTÓN DE CONEXIÓN === */
+.connect-btn {
+  width: 100%;
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  color: white;
+  font-weight: bold;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  transform-origin: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.connect-btn:hover {
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  transform: scale(1.02);
+}
+
+.connect-btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* === BOTONES DE CONTROL === */
+.controls-container {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.control-btn {
+  width: 100%;
+  font-weight: bold;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  transform-origin: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.control-btn:disabled {
+  cursor: not-allowed;
+  background: linear-gradient(to right, #4b5563, #6b7280) !important;
+}
+
+.control-btn:disabled:hover {
+  transform: none !important;
+}
+
+.control-btn:hover:not(:disabled) {
+  transform: scale(1.02);
+}
+
+.btn-up {
+  background: linear-gradient(to right, #10b981, #059669);
+}
+
+.btn-up:hover:not(:disabled) {
+  background: linear-gradient(to right, #059669, #047857);
+}
+
+.btn-stop {
+  background: linear-gradient(to right, #ef4444, #ec4899);
+}
+
+.btn-stop:hover:not(:disabled) {
+  background: linear-gradient(to right, #dc2626, #db2777);
+}
+
+.btn-down {
+  background: linear-gradient(to right, #3b82f6, #06b6d4);
+}
+
+.btn-down:hover:not(:disabled) {
+  background: linear-gradient(to right, #2563eb, #0891b2);
+}
+
+.control-btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.control-btn-text {
+  font-size: 1.25rem;
+}
+
+/* === PANEL DE CONFIGURACIÓN === */
+.settings-panel {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+}
+
+.settings-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.settings-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings-btn-item {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-align: left;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.settings-btn-item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.settings-btn-item:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  cursor: not-allowed;
+}
+
+.disconnect-btn {
+  width: 100%;
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.disconnect-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.connection-attempts {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+/* === FOOTER === */
+.footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.footer p {
+  margin: 0.25rem 0;
+}
+
+/* === ICONOS === */
+.icon-sm { width: 1rem; height: 1rem; }
+.icon-md { width: 1.25rem; height: 1.25rem; }
+.icon-lg { width: 2rem; height: 2rem; }
+
+.text-blue-400 { color: #60a5fa; }
+.text-red-400 { color: #f87171; }
+
+/* === RESPONSIVE === */
+
+/* Tablets */
+@media (min-width: 768px) {
+  .main-container {
+    padding: 2rem;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  
+  .status-card {
+    grid-column: 1 / -1;
+  }
+  
+  .connect-btn {
+    grid-column: 1 / -1;
+  }
+  
+  .controls-container {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .settings-panel {
+    grid-column: 1 / -1;
+  }
+  
+  .header-content {
+    padding: 0 1rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .main-container {
+    padding: 3rem 2rem;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 2rem;
+  }
+  
+  .status-card {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .connect-btn {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .controls-container {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 800px;
+    margin: 0 auto;
+    gap: 2rem;
+  }
+  
+  .control-btn {
+    padding: 2rem;
+    min-height: 120px;
+  }
+  
+  .control-btn-text {
+    font-size: 1.5rem;
+  }
+  
+  .settings-panel {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .settings-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .disconnect-btn {
+    grid-column: 1 / -1;
+  }
+  
+  .status-text {
+    font-size: 2.5rem;
+  }
+  
+  .app-title {
+    font-size: 1.5rem;
+  }
+  
+  .header-container {
+    padding: 1.5rem;
+  }
+}
+
+/* Pantallas muy grandes */
+@media (min-width: 1400px) {
+  .main-container {
+    max-width: 1200px;
+    padding: 4rem 2rem;
+  }
+  
+  .controls-container {
+    max-width: 1000px;
+    gap: 3rem;
+  }
+  
+  .control-btn {
+    padding: 2.5rem;
+    min-height: 140px;
+  }
+  
+  .status-text {
+    font-size: 3rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .main-container {
+    padding: 1rem 0.75rem;
+  }
+  
+  .status-card, .settings-panel {
+    padding: 1.25rem;
+  }
+  
+  .control-btn {
+    padding: 1.25rem;
+  }
+  
+  .control-btn-text {
+    font-size: 1.125rem;
+  }
+  
+  .status-text {
+    font-size: 1.75rem;
+  }
+  
+  .header-container {
+    padding: 0.75rem;
+  }
+  
+  .app-title {
+    font-size: 1rem;
+  }
+}
+
+/* Modo landscape en móviles */
+@media (max-height: 600px) and (orientation: landscape) {
+  .main-container {
+    padding: 1rem;
+  }
+  
+  .status-card {
+    padding: 1rem;
+  }
+  
+  .status-text {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .control-btn {
+    padding: 1rem;
+  }
+  
+  .controls-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  
+  .footer {
+    margin-top: 1rem;
+  }
+}
